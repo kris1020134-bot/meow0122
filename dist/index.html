@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>Untitled</title>
+    <link rel="stylesheet" href="./style.css">
+
+  </head>
+    
+  <body>
+  <!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<title>點擊方塊遊戲</title>
+<style>
+    body {
+        margin: 0;
+        height: 100vh;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        background: #222;
+        color: white;
+        font-family: Arial;
+    }
+
+    #gameArea {
+        width: 400px;
+        height: 400px;
+        background: #333;
+        position: relative;
+        border-radius: 10px;
+    }
+
+    .box {
+        width: 50px;
+        height: 50px;
+        background: #4caf50;
+        position: absolute;
+        border-radius: 8px;
+        cursor: pointer;
+    }
+
+    #info {
+        margin-top: 15px;
+        font-size: 18px;
+    }
+
+    button {
+        margin-top: 10px;
+        padding: 8px 16px;
+        font-size: 16px;
+        cursor: pointer;
+    }
+</style>
+</head>
+<body>
+
+<h2>🎯 點擊方塊得分</h2>
+
+<div id="gameArea"></div>
+
+<div id="info">
+    分數：<span id="score">0</span>　
+    時間：<span id="time">10</span>s
+</div>
+
+<button onclick="startGame()">開始遊戲</button>
+
+<script>
+let score = 0;
+let timeLeft = 10;
+let timer;
+let box;
+
+const gameArea = document.getElementById("gameArea");
+const scoreText = document.getElementById("score");
+const timeText = document.getElementById("time");
+
+function startGame() {
+    score = 0;
+    timeLeft = 10;
+    scoreText.textContent = score;
+    timeText.textContent = timeLeft;
+
+    if (box) box.remove();
+
+    box = document.createElement("div");
+    box.className = "box";
+    gameArea.appendChild(box);
+
+    box.onclick = () => {
+        score++;
+        scoreText.textContent = score;
+        moveBox();
+    };
+
+    moveBox();
+
+    clearInterval(timer);
+    timer = setInterval(() => {
+        timeLeft--;
+        timeText.textContent = timeLeft;
+        if (timeLeft === 0) {
+            clearInterval(timer);
+            box.remove();
+            alert("時間到！你的分數是：" + score);
+        }
+    }, 1000);
+}
+
+function moveBox() {
+    const maxX = gameArea.clientWidth - 50;
+    const maxY = gameArea.clientHeight - 50;
+    box.style.left = Math.random() * maxX + "px";
+    box.style.top = Math.random() * maxY + "px";
+}
+</script>
+
+</body>
+</html>
+    <script  src="./script.js"></script>
+
+  </body>
+  
+</html>
